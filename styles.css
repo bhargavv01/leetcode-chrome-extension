@@ -1,0 +1,135 @@
+/* ============================================================
+   LeetCode Smart Timer — styles.css
+   Floating timer widget injected into LeetCode problem pages
+   ============================================================ */
+
+#custom-lc-timer {
+  /* Positioning */
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999999;
+
+  /* Layout */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 14px;
+
+  /* Default / Running state — LeetCode Green */
+  background-color: #2cbb5d;
+  color: #ffffff;
+  opacity: 1;
+
+  /* Typography */
+  font-family: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', 'Courier New', monospace;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+
+  /* Shadow & border */
+  box-shadow:
+    0 4px 16px rgba(44, 187, 93, 0.45),
+    0 2px 6px rgba(0, 0, 0, 0.22);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+
+  /* Interaction */
+  cursor: grab;
+  user-select: none;
+
+  /* Smooth transitions for all state changes */
+  transition:
+    background-color 0.28s ease,
+    box-shadow 0.28s ease,
+    opacity 0.28s ease,
+    transform 0.15s ease;
+}
+
+/* Stopwatch emoji before the time text (running state) */
+#custom-lc-timer::before {
+  content: '⏱️';
+  font-size: 16px;
+  line-height: 1;
+  /* Subtle pulse animation while running */
+  animation: lc-timer-pulse 2s ease-in-out infinite;
+}
+
+/* Pulse keyframes for the emoji when running */
+@keyframes lc-timer-pulse {
+  0%, 100% { transform: scale(1);   opacity: 1;    }
+  50%       { transform: scale(1.12); opacity: 0.85; }
+}
+
+/* Hover lift effect (only when not finished and not dragging) */
+#custom-lc-timer:not(.finished):not(.dragging):hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 24px rgba(44, 187, 93, 0.5),
+    0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+#custom-lc-timer:not(.finished):not(.dragging):active {
+  transform: translateY(0px) scale(0.97);
+}
+
+/* ── DRAGGING state ──────────────────────────────────────── */
+#custom-lc-timer.dragging {
+  cursor: grabbing !important;
+  /* Disable transitions so movement feels instant and 1:1 */
+  transition: none !important;
+  /* Slight scale-up gives tactile "lifted" feel */
+  transform: scale(1.06);
+  box-shadow:
+    0 12px 32px rgba(44, 187, 93, 0.55),
+    0 6px 14px rgba(0, 0, 0, 0.3);
+  opacity: 0.92;
+}
+
+/* ── PAUSED state ────────────────────────────────────────── */
+#custom-lc-timer.paused {
+  background-color: #ffa116;
+  opacity: 0.88;
+  cursor: grab;
+  box-shadow:
+    0 4px 16px rgba(255, 161, 22, 0.45),
+    0 2px 6px rgba(0, 0, 0, 0.22);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+#custom-lc-timer.paused::before {
+  content: '⏸️';
+  animation: none; /* stop pulsing when paused */
+}
+
+#custom-lc-timer.paused:not(.dragging):hover {
+  box-shadow:
+    0 8px 24px rgba(255, 161, 22, 0.5),
+    0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+/* ── FINISHED state ──────────────────────────────────────── */
+#custom-lc-timer.finished {
+  background-color: #0a84ff;
+  opacity: 1;
+  cursor: default;
+  pointer-events: none; /* disable all clicks */
+  box-shadow:
+    0 4px 20px rgba(10, 132, 255, 0.5),
+    0 2px 8px rgba(0, 0, 0, 0.25);
+  border-color: rgba(255, 255, 255, 0.25);
+  /* Pop-in animation on entering finished state */
+  animation: lc-timer-celebrate 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+#custom-lc-timer.finished::before {
+  content: '🎉';
+  animation: none;
+}
+
+@keyframes lc-timer-celebrate {
+  0%   { transform: scale(0.8); opacity: 0.5; }
+  60%  { transform: scale(1.1); opacity: 1;   }
+  100% { transform: scale(1);   opacity: 1;   }
+}

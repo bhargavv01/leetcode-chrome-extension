@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "LeetCode Smart Timer",
+  "version": "1.0.0",
+  "description": "A smart floating timer for LeetCode problems that tracks your solving time, auto-pauses on tab switch, and celebrates when you get Accepted!",
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://leetcode.com/problems/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "LeetCode Smart Timer"
+  }
+}
